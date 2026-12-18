@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Unimate palette */
+    --background: 75 22% 96%;        /* #f7f8f4 */
+    --foreground: 178 42% 16%;       /* #183b3a */
+    --card: 0 0% 100%;
+    --card-foreground: 178 42% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 178 42% 16%;
+    --primary: 155 46% 34%;          /* #2f805e */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 147 39% 91%;        /* #dff1e7 */
+    --secondary-foreground: 178 42% 16%;
+    --muted: 90 12% 93%;
+    --muted-foreground: 178 10% 42%;
+    --accent: 147 39% 91%;
+    --accent-foreground: 178 42% 16%;
+    --destructive: 6 65% 58%;        /* #d95c4f */
+    --destructive-foreground: 0 0% 100%;
+    --border: 100 12% 88%;
+    --input: 100 12% 88%;
+    --ring: 155 46% 34%;
+    --radius: 1rem;
+
+    --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .dark {
+    --background: 178 28% 8%;
+    --foreground: 140 18% 94%;
+    --card: 178 22% 13%;
+    --card-foreground: 140 18% 94%;
+    --popover: 178 22% 13%;
+    --popover-foreground: 140 18% 94%;
+    --primary: 155 40% 46%;
+    --primary-foreground: 178 40% 7%;
+    --secondary: 178 18% 19%;
+    --secondary-foreground: 140 18% 94%;
+    --muted: 178 16% 18%;
+    --muted-foreground: 150 8% 66%;
+    --accent: 178 18% 19%;
+    --accent-foreground: 140 18% 94%;
+    --destructive: 6 60% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 178 14% 22%;
+    --input: 178 14% 22%;
+    --ring: 155 40% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+
+  /* iOS: keep inputs at 16px so the page never zooms on focus */
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 16px;
+  }
+
+  ::selection {
+    background: #dff1e7;
+    color: #183b3a;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .num {
+    font-family: var(--font-heading);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  }
+  .pt-safe {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translate(-50%, 100%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes sheet-out {
+  from {
+    transform: translate(-50%, 0);
+  }
+  to {
+    transform: translate(-50%, 100%);
+  }
+}
+
+.sheet-panel[data-state="open"] {
+  animation: sheet-in 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet-panel[data-state="closed"] {
+  animation: sheet-out 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-rise {
+  animation: fade-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.soft-pulse {
+  animation: soft-pulse 1.4s ease-in-out infinite;
+}

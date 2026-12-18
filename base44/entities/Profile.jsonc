@@ -1,0 +1,60 @@
+{
+  "type": "object",
+  "name": "Profile",
+  "description": "Per-student app settings.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Display name used in the greeting"
+    },
+    "defaultRequirement": {
+      "type": "number",
+      "default": 75,
+      "description": "Default attendance requirement percentage"
+    },
+    "darkMode": {
+      "type": "boolean",
+      "default": false
+    },
+    "semesterStart": {
+      "type": "string",
+      "description": "Semester start date (YYYY-MM-DD)"
+    },
+    "semesterEnd": {
+      "type": "string",
+      "description": "Semester end date (YYYY-MM-DD)"
+    },
+    "department": {
+      "type": "string",
+      "description": "Student's department or branch, used to pick their classes out of a shared timetable"
+    },
+    "section": {
+      "type": "string",
+      "description": "Student's section or class within the department"
+    },
+    "aiUsageDate": {
+      "type": "string",
+      "description": "Local date of the last Ask AI usage (YYYY-MM-DD)"
+    },
+    "aiUsageCount": {
+      "type": "number",
+      "default": 0,
+      "description": "Questions asked on aiUsageDate"
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

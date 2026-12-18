@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "name": "AttendanceRecord",
+  "description": "A marked class for one subject on one date.",
+  "properties": {
+    "date": {
+      "type": "string",
+      "description": "YYYY-MM-DD (local date)"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Subject record id"
+    },
+    "startTime": {
+      "type": "string",
+      "description": "HH:MM (24h)"
+    },
+    "endTime": {
+      "type": "string",
+      "description": "HH:MM (24h)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "present",
+        "absent",
+        "excused",
+        "cancelled"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "blue",
+        "gray"
+      ],
+      "default": "present"
+    }
+  },
+  "required": [
+    "date",
+    "subject",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

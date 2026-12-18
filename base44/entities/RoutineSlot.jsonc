@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "name": "RoutineSlot",
+  "description": "One weekly class slot in the student's timetable.",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "description": "Subject record id"
+    },
+    "dayOfWeek": {
+      "type": "number",
+      "description": "0 = Sunday ... 6 = Saturday"
+    },
+    "startTime": {
+      "type": "string",
+      "description": "HH:MM (24h)"
+    },
+    "endTime": {
+      "type": "string",
+      "description": "HH:MM (24h)"
+    },
+    "room": {
+      "type": "string"
+    },
+    "professor": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "subject",
+    "dayOfWeek",
+    "startTime",
+    "endTime"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

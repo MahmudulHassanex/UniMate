@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "name": "Subject",
+  "description": "A subject the student is tracking attendance for.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Subject name"
+    },
+    "shortCode": {
+      "type": "string",
+      "description": "Short code shown on cards"
+    },
+    "requirement": {
+      "type": "number",
+      "default": 75,
+      "description": "Required attendance percentage (1-100)"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "baseAttended": {
+      "type": "number",
+      "default": 0,
+      "description": "Classes attended before using the app"
+    },
+    "baseConducted": {
+      "type": "number",
+      "default": 0,
+      "description": "Classes conducted before using the app"
+    },
+    "totalAssignedLectures": {
+      "type": "number",
+      "description": "Optional manual override for total semester lectures"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
