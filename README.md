@@ -1,39 +1,148 @@
-# Base44 App — TanStack Start
+# UniMate Campus 🎓
 
-A full-stack Base44 app: [TanStack Start](https://tanstack.com/start) (React 19, plain JavaScript) with file-based routes, server functions and server routes, server-rendered and hosted by Base44.
+**Your campus. Your academics. One place.**
 
-## What is in the starter
+UniMate Campus is a campus productivity platform designed to help students manage attendance, class routines, subjects, and academic schedules through one organized interface.
 
-| Route | File |
-| --- | --- |
-| `/` | `src/routes/index.jsx` — a placeholder home page, replaced by the app's own |
+🌐 **Live Website:** [unimatecampus.base44.app](https://unimatecampus.base44.app)  
+💻 **Source Code:** [GitHub Repository](https://github.com/MahmudulHassanex/UniMate)
 
-## Run locally
+---
+
+## ✨ Features
+
+- **Attendance Tracker** – Track attendance and monitor subject-wise attendance records.
+- **Class Routine** – Organize weekly class schedules and manage routine slots.
+- **Subject Management** – Add and manage academic subjects.
+- **Attendance History** – Review attendance records through a calendar-based history.
+- **What-If Analysis** – Explore attendance scenarios and understand how future classes affect attendance.
+- **AI Assistant** – Get academic assistance through the integrated AI question-and-answer interface.
+- **Timetable Import** – Import timetable information and review it before adding it.
+- **Account Management** – Authentication, password management, and multi-factor authentication support.
+
+*Feature availability may depend on the live application's configuration and connected Base44 services.*
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 19 | User interface |
+| TanStack Start | Full-stack application framework |
+| JavaScript | Application logic |
+| Tailwind CSS | Styling |
+| Base44 | Backend services and integrations |
+| Vite | Development and build tooling |
+| Cloudflare Workers | Server-side runtime |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- A Base44 account
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/MahmudulHassanex/UniMate.git
+cd UniMate
+```
+
+Install dependencies:
 
 ```bash
 npm ci
-base44 login   # one-time per machine
-base44 link    # one-time per clone
-base44 dev     # local backend + app together
 ```
 
-## Build and publish
+Authenticate and link the project with Base44:
 
 ```bash
-npm run build         # -> dist/client (assets) + dist/server (the Worker)
-base44 deploy         # or publish from the Base44 builder
+base44 login
+base44 link
 ```
 
-There is no `index.html`: the HTML document is rendered on the server from `src/routes/__root.jsx`. The build runs through the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), so dev and build both execute server code in `workerd`.
+Start the development environment:
 
-## How the pieces fit
+```bash
+base44 dev
+```
 
-- **Pages** are files in `src/routes/`. A route's `loader` runs on the server for a document request and in the browser for a client navigation; `Route.useLoaderData()` gives the component the resolved data.
-- **Server functions** (in `src/lib/server-fns.js`, created with the first one) are RPCs created with `createServerFn`. `src/start.js` runs every one of them through `authMiddleware`, which sends the visitor's token along, so `context.getBase44()` returns a client acting as that visitor and entity access rules apply. `context.getBase44().asServiceRole` bypasses them, so use it only after authenticating the caller (`.middleware([requireUser])`) and checking they may access the records involved: server functions and server routes are public endpoints anyone can call with any input. See **Server Security** in `AGENTS.md`. Call it only in handlers that need Base44: it reads the platform headers, and a handler that never calls it works without them.
-- **Secrets** are read in server code with `import { secrets } from "base44:runtime"` → `secrets.get("NAME")`, inside a handler. Never `process.env`.
-- **Server routes** (`src/routes/api/*.js`) are raw HTTP endpoints for URLs something other than the app's own code requests (webhooks, downloads, feeds); the app's pages call server functions. Routes for callers without a Base44 login go under `src/routes/api/public-routes/`, the only prefix a Private app leaves open; one whose caller can prove itself (webhook, signed link) checks it with `verifyCaller` from `src/lib/auth-middleware.js`. `src/start.js` runs every request through `base44RequestMiddleware`, so their `server.handlers` receive the same `context.getBase44()` (`({ request, params, context }) => …`).
-- **Server-only code** lives in `*.server.js` files (TanStack refuses to bundle them for the browser).
-- **Auth** is resolved client-side after hydration (`useAuth()`); the server is anonymous on a document request, so give per-user pages `ssr: false`.
-- **Sign-in and gated pages** are not wired in the starter: `src/components/auth/` holds the pages (login, register, password reset, MCP consent) and a login gate for `src/routes/_authed/`, to add when the app needs them. See **Adding Authentication** in `AGENTS.md`.
-- **AI**: TanStack AI is installed and runs on the Base44 AI gateway, with no API key and usage billed to the app's AI credits. `gatewayModel(context.getBase44())` in `src/lib/ai.server.js` builds the adapter; `AGENTS.md` has a streaming chat example (a server function plus `useChat`).
-- **Caching**: the platform caches only what a route opts into via `headers()` (`Cache-Control: public, s-maxage=…`). Everything else is served fresh.
+### Build
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+Run the code quality check:
+
+```bash
+npm run lint
+```
+
+**Note:** UniMate uses Base44 backend services. Exporting the frontend and server source code does not automatically transfer the original application's database or backend configuration. A properly configured Base44 project is required for the connected functionality.
+
+---
+
+## 📁 Project Structure
+
+```text
+UniMate/
+├── base44/
+│   ├── config.jsonc
+│   └── entities/
+├── src/
+│   ├── api/
+│   ├── components/
+│   │   ├── auth/
+│   │   ├── history/
+│   │   ├── routine/
+│   │   └── ui/
+│   ├── hooks/
+│   ├── lib/
+│   └── routes/
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## 🎯 Project Vision
+
+The goal of UniMate Campus is to make everyday academic management simpler for college students.
+
+Instead of switching between different tools to track attendance, remember class schedules, and organize academic information, students can manage these activities from one platform.
+
+The project is intended to evolve with student feedback and practical campus requirements.
+
+---
+
+## 👨‍💻 Development
+
+UniMate Campus was initially developed using Base44 and its AI-assisted development environment. The exported source code is maintained and further developed through GitHub.
+
+The project is an ongoing learning and development effort, with a focus on improving functionality, code quality, usability, and security.
+
+---
+
+## 📬 Feedback & Contributions
+
+Suggestions, bug reports, and ideas for improvement are welcome.
+
+Feel free to open an issue or submit a pull request.
+
+---
+
+**Built for students, inspired by campus life.**
+
+© UniMate Campus
+served fresh.
