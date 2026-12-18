@@ -146,25 +146,19 @@ Feel free to open an issue or submit a pull request.
 
 ## Screenshots
 
-Take a look at UniMate Campus:
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" width="45%" alt="UniMate Dashboard" />
+  <img src="docs/screenshots/routine.png" width="45%" alt="Class Routine" />
+</p>
 
-### Dashboard
-![UniMate Dashboard](docs/screenshots/dashboard.png)
+<p align="center">
+  <img src="docs/screenshots/subjects.png" width="45%" alt="Subjects" />
+  <img src="docs/screenshots/history.png" width="45%" alt="Attendance History" />
+</p>
 
-### Attendance & Academic History
-![UniMate History](docs/screenshots/history.png)
-
-### Class Routine
-![UniMate Routine](docs/screenshots/routine.png)
-
-### Subjects
-![UniMate Subjects](docs/screenshots/subjects.png)
-
-### AI Assistant
-![UniMate AI Assistant](docs/screenshots/ai-assistant.png)
-
-### More
-![UniMate More](docs/screenshots/more.png)
-
+<p align="center">
+  <img src="docs/screenshots/ai-assistant.png" width="45%" alt="AI Assistant" />
+  <img src="docs/screenshots/more.png" width="45%" alt="More Features" />
+</p>
 © UniMate Campus
 served fresh.
