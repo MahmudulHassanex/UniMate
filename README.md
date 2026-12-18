@@ -144,5 +144,27 @@ Feel free to open an issue or submit a pull request.
 
 **Built for students, inspired by campus life.**
 
+## Screenshots
+
+Take a look at UniMate Campus:
+
+### Dashboard
+![UniMate Dashboard](docs/screenshots/dashboard.png)
+
+### Attendance & Academic History
+![UniMate History](docs/screenshots/history.png)
+
+### Class Routine
+![UniMate Routine](docs/screenshots/routine.png)
+
+### Subjects
+![UniMate Subjects](docs/screenshots/subjects.png)
+
+### AI Assistant
+![UniMate AI Assistant](docs/screenshots/ai-assistant.png)
+
+### More
+![UniMate More](docs/screenshots/more.png)
+
 © UniMate Campus
 served fresh.
