@@ -1,4 +1,4 @@
-# UniMate Campus 🎓
+# UniMate 🎓
 
 **Your campus. Your academics. One place.**
 
